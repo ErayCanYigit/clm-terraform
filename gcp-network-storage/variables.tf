@@ -58,13 +58,34 @@ variable "name_prefix" {
 }
 
 variable "region" {
-  description = "Google Cloud region"
+  description = "Region: europe-west1 (Belgium), europe-west3 (Frankfurt) or europe-west4 (Netherlands)"
   type        = string
   default     = "europe-west1"
+
+  validation {
+    condition     = contains(["europe-west1", "europe-west3", "europe-west4"], var.region)
+    error_message = "Choose europe-west1, europe-west3 or europe-west4."
+  }
 }
 
 variable "subnet_cidr" {
-  description = "IP range of the subnet"
+  description = "Subnet IP range: 10.20.0.0/24, 10.30.0.0/24, 10.40.0.0/24 or 10.50.0.0/22"
   type        = string
   default     = "10.20.0.0/24"
+
+  validation {
+    condition     = contains(["10.20.0.0/24", "10.30.0.0/24", "10.40.0.0/24", "10.50.0.0/22"], var.subnet_cidr)
+    error_message = "Choose 10.20.0.0/24, 10.30.0.0/24, 10.40.0.0/24 or 10.50.0.0/22."
+  }
+}
+
+variable "storage_class" {
+  description = "Bucket storage class: STANDARD, NEARLINE, COLDLINE or ARCHIVE"
+  type        = string
+  default     = "STANDARD"
+
+  validation {
+    condition     = contains(["STANDARD", "NEARLINE", "COLDLINE", "ARCHIVE"], var.storage_class)
+    error_message = "Choose STANDARD, NEARLINE, COLDLINE or ARCHIVE."
+  }
 }

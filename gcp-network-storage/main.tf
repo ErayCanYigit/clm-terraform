@@ -43,6 +43,7 @@ resource "google_compute_firewall" "allow_ssh_icmp" {
 resource "google_storage_bucket" "bucket" {
   name                        = "${local.name}-bucket"
   location                    = upper(var.region)
+  storage_class               = var.storage_class
   force_destroy               = true
   uniform_bucket_level_access = true
 
