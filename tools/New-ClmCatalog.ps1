@@ -18,6 +18,8 @@ param(
     [Parameter(Mandatory = $true)] [string] $ServiceName,
     [Parameter(Mandatory = $true)] [string] $TemplateZip,
     [string] $BaseName = "",
+    [string] $FormName = "",
+    [string] $WorkflowName = "",
     [string] $Description = "",
     [string] $ShortDescription = "",
     [string] $RepoDir = (Split-Path -Parent $PSScriptRoot),
@@ -35,8 +37,9 @@ $clmVariables = @("gcp_projectid", "project", "path", "googleregion", "gcp_type"
 if ($BaseName -eq "") { $BaseName = ($ServiceName -replace "[^A-Za-z0-9]", "") }
 if ($Description -eq "") { $Description = $ServiceName }
 if ($ShortDescription -eq "") { $ShortDescription = $ServiceName }
-$formName = "${BaseName}Form"
-$workflowName = "${BaseName}Workflow"
+# Pass FormName/WorkflowName to overwrite a catalog whose names do not follow this pattern.
+$formName = if ($FormName -ne "") { $FormName } else { "${BaseName}Form" }
+$workflowName = if ($WorkflowName -ne "") { $WorkflowName } else { "${BaseName}Workflow" }
 
 # ---------- read the variables of the folder ----------
 $varFile = Join-Path (Join-Path $RepoDir $Folder) "variables.tf"
